@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef7ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Mi plan</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.2 4 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 2.8-6.5 6-10.5z"/></symbol>
+    <symbol id="i-day" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.3"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h9.5A3.5 3.5 0 0 1 18 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M5 16a3.5 3.5 0 0 1 3.5-3.5H18M9 8h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5h7.7l9.3 9.3-7.7 7.7z"/><circle cx="8" cy="9" r="1.3"/></symbol>
+  </svg>
+
+  <main id="app">
+    <!-- ============ MI DÍA ============ -->
+    <section id="view-dia" class="view" aria-labelledby="t-dia">
+      <header class="top">
+        <h1 id="t-dia" class="date"></h1>
+        <p class="sub" id="dia-sub"></p>
+      </header>
+
+      <nav class="week" id="week" aria-label="Días de la semana"></nav>
+
+      <div class="meter-wrap">
+        <p class="meter-text" id="meter-text" aria-live="polite"></p>
+        <div class="meter" id="meter" aria-hidden="true"></div>
+        <p class="meter-legend" id="meter-legend"></p>
+      </div>
+
+      <ol class="meals" id="meals"></ol>
+
+      <section class="block" aria-labelledby="t-agua">
+        <div class="block-head">
+          <h2 id="t-agua">Agua</h2>
+          <span class="num" id="agua-count"></span>
+        </div>
+        <div class="water" id="water"></div>
+      </section>
+
+      <section class="block" aria-labelledby="t-extra">
+        <div class="block-head">
+          <h2 id="t-extra">Fuera del plan</h2>
+          <span class="num" id="extra-total"></span>
+        </div>
+        <form class="extra-form" id="extra-form" autocomplete="off">
+          <label class="field grow">
+            <span class="sr">Qué comiste</span>
+            <input name="n" placeholder="Qué comiste" required maxlength="60">
+          </label>
+          <label class="field kcal">
+            <span class="sr">Calorías</span>
+            <input name="k" type="number" inputmode="numeric" min="0" max="3000" placeholder="kcal" required>
+          </label>
+          <button class="btn icon-btn" aria-label="Agregar"><svg><use href="#i-plus"/></svg></button>
+        </form>
+        <div class="chips" id="quick-extra" aria-label="Sugerencias rápidas"></div>
+        <ul class="extras" id="extras"></ul>
+      </section>
+    </section>
+
+    <!-- ============ SÚPER ============ -->
+    <section id="view-super" class="view" aria-labelledby="t-super" hidden>
+      <header class="top">
+        <h1 id="t-super">Súper de la semana</h1>
+        <p class="sub">Todo lo que lleva tu plan de lunes a domingo.</p>
+      </header>
+
+      <div class="seg" id="store-seg" role="radiogroup" aria-label="Dónde comprar"></div>
+
+      <div class="total-card">
+        <p class="total-label" id="total-label"></p>
+        <p class="total-num num" id="total-num"></p>
+        <p class="total-note" id="total-note"></p>
+      </div>
+
+      <details class="rank">
+        <summary>Comparar tiendas <svg class="chev"><use href="#i-chev"/></svg></summary>
+        <ol id="rank"></ol>
+      </details>
+
+      <div id="shop"></div>
+
+      <div class="shop-foot">
+        <p class="fine">Precios aproximados de referencia en Tepic. Toca cualquier precio para corregirlo con lo que veas en tienda; la app recuerda tus cambios.</p>
+        <button class="btn ghost" id="shop-reset" type="button">Desmarcar todo</button>
+      </div>
+    </section>
+
+    <!-- ============ RECETAS ============ -->
+    <section id="view-recetas" class="view" aria-labelledby="t-recetas" hidden>
+      <header class="top">
+        <h1 id="t-recetas">Cómo prepararlo</h1>
+        <p class="sub">Los platillos de tu plan, paso a paso.</p>
+      </header>
+      <label class="search">
+        <svg><use href="#i-search"/></svg>
+        <span class="sr">Buscar receta</span>
+        <input id="search" type="search" placeholder="Buscar: tacos, huevo, licuado…">
+      </label>
+      <ul class="recipes" id="recipes"></ul>
+      <p class="empty" id="recipes-empty" hidden>No hay platillos con ese nombre.</p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button class="tab" data-view="dia" aria-current="page"><svg><use href="#i-day"/></svg><span>Mi día</span></button>
+    <button class="tab" data-view="super"><svg><use href="#i-cart"/></svg><span>Súper</span></button>
+    <button class="tab" data-view="recetas"><svg><use href="#i-book"/></svg><span>Recetas</span></button>
+  </nav>
+
+  <dialog class="sheet" id="sheet">
+    <div class="sheet-inner">
+      <button class="sheet-close icon-btn" type="button" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button>
+      <div id="sheet-body"></div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
